@@ -19,7 +19,6 @@ const initializeCoverflow = (options) => {
 	const muteIcon = options.muteIcon ? document.querySelector(options.muteIcon) : null;
 	const playButton = options.play ? document.querySelector(options.play) : null;
 	const playIcon = options.playIcon ? document.querySelector(options.playIcon) : null;
-	const categoryLabel = options.category ? document.querySelector(options.category) : null;
 	const audioControls = muteButton ? muteButton.closest('.coverflow-audio-control') : null;
 	let activeIndex = 0;
 	let isMuted = true;
@@ -111,7 +110,6 @@ const initializeCoverflow = (options) => {
 			if (card.dataset.youtubeId && position !== 0) stopYouTubePlayer(card);
 		});
 
-		if (categoryLabel) categoryLabel.textContent = cards[activeIndex].dataset.category;
 		if (audioControls) audioControls.style.display = activeYouTubePlayer ? 'none' : '';
 		isPlaying = true;
 		updatePlayButton();
@@ -199,16 +197,15 @@ initializeCoverflow({
 initializeCoverflow({
 	container: '#otherProjectsCoverflow',
 	previous: '#otherProjectsPrev',
-	next: '#otherProjectsNext',
-	category: '#otherProjectCategory'
+	next: '#otherProjectsNext'
 });
 
 // Nama folder bisa beda, jadi nama yang mau ditampilin disimpen di sini.
 const igfarCreatorDisplayNames = {
 	Ariq: 'Hafizh Ariqah',
 	Chrisjohn: 'Chrisjhon Prabowo',
-	Juno: 'THEODI JUNNO DENADI',
-	Rafka: 'RAFKA KHAIRULL ANAM'
+	Juno: 'Theodi Junno Denadi',
+	Rafka: 'Rafka Khairull Anam'
 };
 
 // Tiap grup nyimpen nama proyek, folder, orang, dan nama file gambarnya.
@@ -224,7 +221,7 @@ const igfarProjectGroups = [
 		]
 	},
 	{
-		type: 'Cover Novel',
+		type: 'AI Cover Novel',
 		folder: 'Cover Novel',
 		creators: [
 			{ name: 'Ariq', folder: 'Ariq', files: ['1796178374189.jpg'] },
@@ -234,7 +231,7 @@ const igfarProjectGroups = [
 		]
 	},
 	{
-		type: 'Mobil',
+		type: 'AI Locomotif',
 		folder: 'Mobil',
 		creators: [
 			{ name: 'Ariq', folder: 'Ariq', files: ['1.jpg', '2.jpg', '3.jpg'] },
@@ -244,7 +241,7 @@ const igfarProjectGroups = [
 		]
 	},
 	{
-		type: 'Poster Iklan',
+		type: 'AI Poster Iklan',
 		folder: 'Poster iklan',
 		creators: [
 			{ name: 'Ariq', folder: 'Ariq', files: ['1.jpg', '2.jpg', '3.jpg'] },
@@ -289,7 +286,7 @@ if (igfarGallery) {
 
 		const image = document.createElement('img');
 		image.src = encodeURI(item.src);
-		image.alt = `${item.project} artwork by ${igfarCreatorDisplayNames[item.creator]}`;
+		image.alt = `Karya ${item.project} oleh ${igfarCreatorDisplayNames[item.creator]}`;
 		image.loading = 'lazy';
 
 		const metadata = document.createElement('div');

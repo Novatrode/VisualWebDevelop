@@ -538,6 +538,12 @@ body {
 	.profile-title h2 { font-size: clamp(4.25rem, 8.5vw, 7rem); }
 }
 
+@media (min-width: 992px) {
+	.profile-carousel-shell { padding-bottom: 0; }
+	.profile-layout { min-height: calc(100vh - clamp(1.5rem, 3vw, 3rem)); }
+	.profile-portrait { height: calc(100vh - clamp(1.5rem, 3vw, 3rem)); }
+}
+
 /* Di bawah 768px, foto dibatesin lebarnya dan judulnya diperkecil. */
 @media (max-width: 767.98px) {
 	.profile-portrait img {
@@ -681,7 +687,6 @@ body {
 .coverflow--landscape .coverflow-arrow--prev { left: max(0px, calc(50% - min(33vw, 380px) - 52px)); }
 .coverflow--landscape .coverflow-arrow--next { right: max(0px, calc(50% - min(33vw, 380px) - 52px)); }
 
-.coverflow-category-label { min-height: 1em; margin: .2rem 0 0; color: var(--muted); font: 800 .8rem Inter, "Segoe UI", Arial, sans-serif; letter-spacing: .14em; text-align: center; }
 /* Kontrol ini nampilin tombol mute dan pause buat video color grading lokal. */
 .coverflow-audio-control { display: flex; justify-content: center; gap: .65rem; margin-top: .5rem; }
 .coverflow-audio-control button { width: 58px; height: 58px; display: grid; place-items: center; border: 1px solid rgb(223 235 246 / 35%); background: rgb(223 235 246 / 6%); color: var(--pale-blue); cursor: pointer; }
@@ -762,10 +767,10 @@ body {
 .igfar-card { min-width: 0; overflow: hidden; background: var(--pale-blue); }
 .igfar-card-metadata { display: flex; flex-direction: column; align-items: flex-start; gap: .35rem; padding-top: .65rem; }
 .igfar-project-tag { display: inline-flex; padding: .22rem .45rem; border: 1px solid rgb(41 53 60 / 20%); border-radius: 2px; background: var(--project-color); color: var(--project-text); font-size: .65rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
-.igfar-project-tag[data-project="AI Binatang"] { --project-color: #aac7d8; --project-text: #29353c; }
-.igfar-project-tag[data-project="Cover Novel"] { --project-color: #dfebf6; --project-text: #29353c; }
-.igfar-project-tag[data-project="Mobil"] { --project-color: #e6e6e6; --project-text: #29353c; }
-.igfar-project-tag[data-project="Poster Iklan"] { --project-color: #44576d; --project-text: #dfebf6; }
+.igfar-project-tag[data-project="AI Binatang"] { --project-color: var(--light-blue); --project-text: var(--navy); }
+.igfar-project-tag[data-project="AI Cover Novel"] { --project-color: var(--pale-blue); --project-text: var(--navy); }
+.igfar-project-tag[data-project="AI Locomotif"] { --project-color: var(--navy); --project-text: var(--pale-blue); }
+.igfar-project-tag[data-project="AI Poster Iklan"] { --project-color: var(--slate); --project-text: var(--pale-blue); }
 .igfar-creator-name { margin: 0; color: var(--navy); font-size: .9rem; font-weight: 700; }
 
 /* Flex ngejejerin filter; flex-wrap mindahin ke baris baru kalau ruangnya kurang. */
