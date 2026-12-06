@@ -1,3 +1,4 @@
+// Nomor di data-profile-index dipake buat buka slide orang yang kartunya diklik.
 document.querySelectorAll('.team-card[data-profile-index]').forEach((card) => {
 	card.addEventListener('click', () => {
 		const index = card.dataset.profileIndex;
@@ -6,6 +7,7 @@ document.querySelectorAll('.team-card[data-profile-index]').forEach((card) => {
 	});
 });
 
+// Fungsi ini nyiapin tombol, swipe, dan posisi kartu; dipake ulang buat dua carousel.
 const initializeCoverflow = (options) => {
 	const coverflow = document.querySelector(options.container);
 	if (!coverflow) return;
@@ -53,6 +55,7 @@ const initializeCoverflow = (options) => {
 		if (posterButton) posterButton.hidden = false;
 	};
 
+	// Biar hemat, iframe YouTube baru dibuat pas kartu itu jadi slide aktif.
 	const startYouTubePlayer = (card) => {
 		const media = card.querySelector('.coverflow-media');
 		if (media.querySelector('iframe')) return;
@@ -69,6 +72,7 @@ const initializeCoverflow = (options) => {
 		media.append(iframe);
 	};
 
+	// Nomornya nentuin kartu tengah, kartu samping, video yang jalan, dan labelnya.
 	const updateCoverflow = (index) => {
 		activeIndex = (index + cards.length) % cards.length;
 		let activeVideo;
@@ -180,6 +184,7 @@ const initializeCoverflow = (options) => {
 	updateCoverflow(0);
 };
 
+// Di sini kita kasih tahu fungsi tadi tombol dan video mana yang dipake carousel color grading.
 initializeCoverflow({
 	container: '#colorGradingCoverflow',
 	previous: '#coverflowPrev',
@@ -190,6 +195,7 @@ initializeCoverflow({
 	playIcon: '#coverflowPlayIcon'
 });
 
+// Setup kedua buat carousel YouTube; nggak perlu tombol mute/play lokal karena kontrolnya dari YouTube.
 initializeCoverflow({
 	container: '#otherProjectsCoverflow',
 	previous: '#otherProjectsPrev',
@@ -197,6 +203,7 @@ initializeCoverflow({
 	category: '#otherProjectCategory'
 });
 
+// Nama folder bisa beda, jadi nama yang mau ditampilin disimpen di sini.
 const igfarCreatorDisplayNames = {
 	Ariq: 'Hafizh Ariqah',
 	Chrisjohn: 'Chrisjhon Prabowo',
@@ -204,6 +211,7 @@ const igfarCreatorDisplayNames = {
 	Rafka: 'RAFKA KHAIRULL ANAM'
 };
 
+// Tiap grup nyimpen nama proyek, folder, orang, dan nama file gambarnya.
 const igfarProjectGroups = [
 	{
 		type: 'AI Binatang',
@@ -247,6 +255,7 @@ const igfarProjectGroups = [
 	}
 ];
 
+// Daftar bertingkat tadi diratain jadi satu list biar gampang dibuat kartu galeri.
 const igfarItems = [];
 igfarProjectGroups.forEach((group) => {
 	group.creators.forEach((creator) => {
@@ -264,12 +273,14 @@ igfarProjectGroups.forEach((group) => {
 const igfarGallery = document.querySelector('#igfarGallery');
 
 if (igfarGallery) {
+	// Elemen-elemen ini dipake buat baca pilihan filter dan nunjukin jumlah hasil.
 	const projectFilter = document.querySelector('#igfarProjectFilter');
 	const creatorFilter = document.querySelector('#igfarCreatorFilter');
 	const resetFilters = document.querySelector('#igfarReset');
 	const resultCount = document.querySelector('#igfarResultCount');
 	const emptyState = document.querySelector('#igfarEmptyState');
 
+	// Bikin elemen HTML buat satu gambar, nama proyek, dan nama pembuat.
 	const createIgfarCard = (item) => {
 		const card = document.createElement('article');
 		card.className = 'igfar-card';
@@ -300,6 +311,7 @@ if (igfarGallery) {
 
 	igfarItems.forEach((item) => igfarGallery.append(createIgfarCard(item)));
 
+	// Cek proyek dan pembuatnya; kartu yang nggak cocok dikasih hidden.
 	const applyIgfarFilters = () => {
 		let visibleCount = 0;
 		igfarGallery.querySelectorAll('.igfar-card').forEach((card) => {

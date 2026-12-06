@@ -1,3 +1,4 @@
+/* Warna disimpen di sini, terus bagian lain manggilnya pake var(--nama-warna). */
 :root {
 	--navy: #29353c;
 	--slate: #44576d;
@@ -9,6 +10,7 @@
 	--accent: var(--pale-blue);
 }
 
+/* Ini tampilan awal halaman; dua radial-gradient bikin cahaya samar di background. */
 body {
 	margin: 0;
 	background:
@@ -19,6 +21,7 @@ body {
 	font-family: Inter, "Segoe UI", Arial, sans-serif;
 }
 
+/* position: sticky bikin navbar nempel di atas pas discroll; top ngasih jarak 12px. */
 .navbar {
 	position: sticky;
 	top: 12px;
@@ -31,6 +34,7 @@ body {
 	box-shadow: 0 12px 32px rgb(0 0 0 / 20%);
 }
 
+/* Warna, jarak, dan hover link navbar diatur di bagian ini. */
 .navbar-brand {
 	color: var(--pale-blue) !important;
 	font-weight: 800;
@@ -43,6 +47,7 @@ body {
 .navbar .dropdown-toggle:focus-visible { outline: 2px solid var(--pale-blue); outline-offset: 3px; }
 
 @media (max-width: 575.98px) {
+	/* Di HP, navbar dibikin lebih kecil dan sudutnya lebih bulat. */
 	.navbar {
 		width: calc(100% - 24px);
 		margin-top: 12px;
@@ -50,6 +55,7 @@ body {
 	}
 }
 
+/* Tinggi minimum bikin intro hampir satu layar; flex bantu naro isinya di tengah. */
 .team-hero {
 	position: relative;
 	overflow: hidden;
@@ -62,6 +68,7 @@ body {
 		linear-gradient(180deg, transparent 0 82%, rgb(68 87 109 / 38%) 100%);
 }
 
+/* Border dan background tipis bikin label intro keliatan kayak badge. */
 .team-kicker {
 	display: inline-flex;
 	align-items: center;
@@ -77,6 +84,7 @@ body {
 	text-transform: uppercase;
 }
 
+/* clamp() bikin ukuran judul tetap di batas kecil/besar sambil ngikut lebar layar. */
 .team-title {
 	position: relative;
 	margin: 0;
@@ -87,6 +95,7 @@ body {
 	text-shadow: 0 10px 40px rgb(170 199 216 / 12%);
 }
 
+/* max-width nahan teks biar nggak melebar banget, margin auto naro di tengah. */
 .team-intro {
 	max-width: 560px;
 	margin: 1.25rem auto 3rem;
@@ -98,6 +107,7 @@ body {
 	text-align: center;
 }
 
+/* Container ini jadi patokan posisi kartu dan teks di bagian intro. */
 .team-hero > .container {
 	width: calc(100% - 24px);
 	max-width: none;
@@ -108,6 +118,7 @@ body {
 	isolation: isolate;
 }
 
+/* Tulisan ini diposisikan di belakang konten, dibikin samar, dan nggak bisa diklik. */
 .team-background-type {
 	position: absolute;
 	top: clamp(-4.5rem, -5vw, -2.25rem);
@@ -126,6 +137,7 @@ body {
 	user-select: none;
 }
 
+/* Dua gradient bikin garis kotak-kotak; mask-image bikin pinggirnya memudar. */
 .team-grid {
 	position: relative;
 	margin-right: -6px;
@@ -152,6 +164,7 @@ body {
 	padding-left: 6px;
 }
 
+/* Flex nyusun isi kartu ke bawah; border dan shadow bikin bentuk kartunya kelihatan. */
 .team-card {
 	min-width: 0;
 	display: flex;
@@ -165,12 +178,14 @@ body {
 	cursor: pointer;
 }
 
+/* transform ngangkat kartu pas hover, shadow-nya ikut jadi lebih tegas. */
 .team-card:hover {
 	transform: translateY(-10px);
 	border-color: var(--light-blue);
 	box-shadow: 0 22px 38px rgb(0 0 0 / 32%), 0 0 24px rgb(170 199 216 / 10%);
 }
 
+/* Tinggi frame dibikin responsif, flex naro foto di bagian bawah. */
 .team-photo-wrap {
 	width: 100%;
 	height: clamp(280px, 38vw, 430px);
@@ -181,6 +196,7 @@ body {
 	background: var(--navy);
 }
 
+/* Lebar/tinggi tiap foto beda-beda biar posisi orangnya pas di dalam frame. */
 .profile-chrisjohn {
     display: block;
     width: 170%;
@@ -213,6 +229,7 @@ body {
     object-position: center bottom;
 }
 
+/* Ukuran teks ikut layar, overflow-wrap mecah kata panjang biar nggak keluar kartu. */
 .team-name {
 	width: 100%;
 	margin: 0;
@@ -237,6 +254,7 @@ body {
 	overflow-wrap: anywhere;
 }
 
+/* Section ini jadi panggung terang buat carousel profil, tingginya hampir satu layar. */
 .profile-section {
 	min-height: 100vh;
 	display: flex;
@@ -248,6 +266,7 @@ body {
 	overflow: hidden;
 }
 
+/* Grid ngebagi slide jadi kolom bio, foto, dan skill; tiap item milih kolomnya sendiri. */
 .profile-carousel-shell {
 	width: 100%;
 	padding: clamp(1.5rem, 3vw, 3rem);
@@ -263,6 +282,7 @@ body {
 	color: var(--navy);
 }
 
+/* Counter ini diposisikan di pojok slide dan nggak nutupin klik. */
 .profile-page-indicator {
 	position: absolute;
 	z-index: 4;
@@ -277,6 +297,7 @@ body {
 	pointer-events: none;
 }
 
+/* Di layar lebar, grid naro bio di kolom samping foto. */
 .profile-copy {
 	position: relative;
 	z-index: 3;
@@ -287,6 +308,7 @@ body {
 	text-align: left;
 }
 
+/* Font monospace bikin bio terasa kayak label; highlight ngasih blok warna ke kata penting. */
 .profile-kicker {
 	margin: .4rem 10% 0 0;
 	color: var(--slate);
@@ -316,6 +338,7 @@ body {
 	box-decoration-break: clone;
 }
 
+/* Link ini buka chat WhatsApp orang itu di tab baru; hover bikin tombolnya sedikit naik. */
 .profile-contact {
 	display: inline-flex;
 	align-items: center;
@@ -344,6 +367,7 @@ body {
 	outline-offset: 3px;
 }
 
+/* Foto diposisikan di kolom tengah dan nempel ke bawah frame. */
 .profile-portrait {
 	position: static;
 	grid-column: 2;
@@ -377,6 +401,7 @@ body {
 	transform-origin: center bottom;
 }
 
+/* Posisi absolute naro nama di atas foto tanpa ngedorong layout lain. */
 .profile-title {
 	position: absolute;
 	z-index: 1;
@@ -404,6 +429,7 @@ body {
 	transform: scaleX(.92);
 }
 
+/* Panel skill ditaruh di kolom kiri; lapisan ::before kasih background tipis. */
 .profile-details {
 	position: relative;
 	z-index: auto;
@@ -459,6 +485,7 @@ body {
 	content: " ]";
 }
 
+/* Z-index bikin tombol panah tetap bisa diklik di atas foto dan teks. */
 .profile-control {
 	z-index: 5;
 	width: 4.5%;
@@ -467,19 +494,21 @@ body {
 }
 
 
-/* THESE ARE MOBILE LAYOUTS */
+/* @media ini aktif di layar kecil; ukuran kartu dan jarak intro ikut dirapetin. */
 @media (max-width: 767.98px) {
 	.team-hero > .container { width: calc(100% - 16px); }
 	.team-intro { margin-bottom: 2rem; }
 	.team-photo-wrap { height: clamp(260px, 48vw, 360px); }
 }
 
+/* Aturan ini baru jalan di layar maksimal 420px, biar kartu nggak makan tempat. */
 @media (max-width: 420px) {
 	.team-photo-wrap { height: clamp(220px, 65vw, 300px); }
 	.team-name { font-size: clamp(1.2rem, 6vw, 1.6rem); }
 	.team-role { font-size: .82rem; }
 }
 
+/* Di bawah 992px, grid profil berubah jadi dua kolom dan bio pindah ke bawah. */
 @media (max-width: 991.98px) {
 	.profile-layout {
 		grid-template-columns: minmax(180px, .85fr) minmax(280px, 1.3fr);
@@ -509,6 +538,7 @@ body {
 	.profile-title h2 { font-size: clamp(4.25rem, 8.5vw, 7rem); }
 }
 
+/* Di bawah 768px, foto dibatesin lebarnya dan judulnya diperkecil. */
 @media (max-width: 767.98px) {
 	.profile-portrait img {
 		width: min(100%, 340px);
@@ -536,6 +566,7 @@ body {
 	.profile-details::before { right: 0; }
 }
 
+/* Di bawah 576px, layout jadi satu kolom biar muat di HP kecil. */
 @media (max-width: 575.98px) {
 	.profile-carousel-shell { padding: 1rem; }
 	.profile-layout {
@@ -591,13 +622,14 @@ body {
 	.profile-details ul { columns: 1; }
 }
 
-/* PA REJA COLOR-GRADING CAROUSEL */
+/* Padding ngasih ruang di sekitar dua carousel Pa Reja. */
 .reja-hero {
 	min-height: calc(100vh - 96px);
 	padding: 3rem 1rem 2rem;
 	overflow: hidden;
 }
 
+/* max-width bikin judul dan carousel sejajar, margin auto naro mereka di tengah. */
 .reja-heading, .coverflow-wrap {
 	width: min(1120px, 100%);
 	margin: 0 auto;
@@ -608,6 +640,7 @@ body {
 .reja-heading h1 { margin: 0; font: 400 clamp(3.5rem, 8vw, 7rem)/.95 "Bebas Neue", Impact, sans-serif; text-transform: uppercase; }
 .reja-subtitle { margin: .55rem 0 0; color: var(--muted); font: 800 clamp(1rem, 1.5vw, 1.25rem)/1.2 Inter, "Segoe UI", Arial, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
 
+/* perspective ngasih efek kedalaman waktu kartu samping diputer. */
 .coverflow {
 	position: relative;
 	height: clamp(390px, 58vw, 620px);
@@ -619,6 +652,7 @@ body {
 	user-select: none;
 }
 
+/* JavaScript ganti class kartu; transform di bawah mindahin kartu ke kiri, tengah, atau kanan. */
 .coverflow-card {
 	position: absolute;
 	width: clamp(220px, 36vw, 420px);
@@ -631,6 +665,7 @@ body {
 	transition: transform .5s ease, opacity .5s ease;
 }
 
+/* overflow hidden motong bagian yang keluar, jadi video tetap pas di frame. */
 .coverflow-media {
 	height: calc(100% - 44px);
 	overflow: hidden;
@@ -663,11 +698,51 @@ body {
 .coverflow--landscape .coverflow-arrow--next { right: max(0px, calc(50% - min(33vw, 380px) - 52px)); }
 
 .coverflow-category-label { min-height: 1em; margin: .2rem 0 0; color: var(--muted); font: 800 .8rem Inter, "Segoe UI", Arial, sans-serif; letter-spacing: .14em; text-align: center; }
+/* Kontrol ini nampilin tombol mute dan pause buat video color grading lokal. */
 .coverflow-audio-control { display: flex; justify-content: center; gap: .65rem; margin-top: .5rem; }
 .coverflow-audio-control button { width: 58px; height: 58px; display: grid; place-items: center; border: 1px solid rgb(223 235 246 / 35%); background: rgb(223 235 246 / 6%); color: var(--pale-blue); cursor: pointer; }
 .coverflow-audio-control img { width: 32px; height: 32px; object-fit: contain; filter: brightness(0) invert(1); }
+
+/* Footer ini gelap, terus garisnya misahin nama VisualDev sama link navigasi. */
+.site-footer {
+	padding: clamp(2rem, 4vw, 3rem) 1.5rem 2rem;
+	background: #25262a;
+	color: #f1f0ed;
+}
+.site-footer__inner { width: min(1120px, 100%); margin: 0 auto; display: flex; flex-direction: column; }
+.site-footer__brand {
+	align-self: flex-start;
+	color: inherit;
+	font-size: clamp(3rem, 7vw, 5.5rem);
+	font-weight: 300;
+	letter-spacing: -.08em;
+	line-height: .9;
+	text-decoration: none;
+}
+.site-footer__brand:hover,
+.site-footer__brand:focus-visible { color: #fff; text-decoration: none; }
+.site-footer__divider { width: 100%; margin: 1.5rem 0; border: 0; border-top: 1px solid rgb(241 240 237 / 22%); }
+.site-footer__bottom { display: flex; align-items: center; }
+.site-footer__nav { display: flex; flex-wrap: wrap; gap: .85rem clamp(1.25rem, 4vw, 3.5rem); }
+.site-footer__nav a {
+	color: rgb(241 240 237 / 72%);
+	font-size: .78rem;
+	font-weight: 700;
+	letter-spacing: .12em;
+	text-decoration: none;
+	text-transform: uppercase;
+	transition: color .18s ease;
+}
+.site-footer__nav a:hover,
+.site-footer__nav a:focus-visible { color: #fff; }
+@media (max-width: 600px) {
+	/* Di HP, jarak di footer dirapetin lagi biar nggak kebanyakan ruang kosong. */
+	.site-footer__divider { margin: 1.25rem 0; }
+	.site-footer__nav { gap: .8rem 1.25rem; }
+}
 .coverflow-audio-control button:hover, .coverflow-audio-control button:focus-visible { background: rgb(223 235 246 / 14%); }
 
+/* Di bawah 576px, ukuran kartu dan posisi panah digeser biar muat di layar HP. */
 @media (max-width: 575.98px) {
 	.reja-hero { min-height: auto; padding: 2rem .5rem; }
 	.reja-heading h1 { font-size: clamp(3.2rem, 15vw, 5rem); }
@@ -683,6 +758,7 @@ body {
 	.coverflow--landscape .coverflow-arrow--next { right: calc(50% - 33vw - 52px); }
 }
 
+/* Padding misahin galeri dari bagian lain; gradient bikin latarnya agak bercahaya. */
 .igfar-gallery {
 	padding: clamp(3rem, 7vw, 6rem) 0;
 	background:
@@ -691,6 +767,7 @@ body {
 	color: var(--navy);
 }
 
+/* max-width nahan galeri biar nggak kelebaran, margin auto naro di tengah. */
 .igfar-container { width: min(1320px, calc(100% - 48px)); margin: 0 auto; }
 .igfar-heading { margin-bottom: 2rem; }
 .igfar-eyebrow { margin: 0 0 .65rem; color: var(--slate); font: .75rem monospace; letter-spacing: .16em; text-transform: uppercase; }
@@ -707,12 +784,14 @@ body {
 .igfar-project-tag[data-project="Poster Iklan"] { --project-color: #44576d; --project-text: #dfebf6; }
 .igfar-creator-name { margin: 0; color: var(--navy); font-size: .9rem; font-weight: 700; }
 
+/* Flex ngejejerin filter; flex-wrap mindahin ke baris baru kalau ruangnya kurang. */
 .igfar-filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; padding: 1rem 0; border-bottom: 1px solid rgb(41 53 60 / 24%); }
 .igfar-filter { display: grid; gap: .35rem; color: var(--slate); font: 700 .65rem Inter, "Segoe UI", Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
 .igfar-filter select { min-width: 150px; padding: .7rem 2rem .7rem .75rem; border: 1px solid var(--slate); border-radius: 0; background: var(--pale-blue); color: var(--navy); font: 600 .75rem Inter, "Segoe UI", Arial, sans-serif; color-scheme: light; }
 .igfar-reset { min-height: 40px; padding: .6rem 1rem; border: 1px solid var(--navy); background: var(--navy); color: var(--pale-blue); font: 700 .68rem Inter, "Segoe UI", Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
 .igfar-reset:hover, .igfar-reset:focus-visible { background: var(--slate); color: var(--pale-blue); }
 
+/* Grid bikin empat kolom sama lebar; gambar dijaga rasio 4:3 biar kartu rapi. */
 .igfar-result-count { margin: 1rem 0; color: var(--slate); font: 700 .7rem Inter, "Segoe UI", Arial, sans-serif; letter-spacing: .1em; text-transform: uppercase; }
 .igfar-gallery-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.8rem 1.25rem; }
 .igfar-card[hidden] { display: none; }
@@ -720,15 +799,18 @@ body {
 .igfar-card:hover img { transform: scale(1.025); }
 .igfar-empty-state { padding: 3rem 0; color: var(--slate); text-align: center; }
 
+/* Di bawah 992px, jumlah kolom turun jadi tiga. */
 @media (max-width: 991.98px) {
 	.igfar-gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
+/* Di bawah 768px, galeri jadi dua kolom dan jarak antar kartu ikut dirapetin. */
 @media (max-width: 767.98px) {
 	.igfar-container { width: min(100% - 32px, 620px); }
 	.igfar-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem .9rem; }
 }
 
+/* Di bawah 420px, filter dan kartu dibikin lebih fleksibel biar muat di HP kecil. */
 @media (max-width: 420px) {
 	.igfar-container { width: calc(100% - 24px); }
 	.igfar-gallery-grid { gap: 1.2rem .7rem; }
