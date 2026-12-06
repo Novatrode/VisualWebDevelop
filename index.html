@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Portofolio Kelompok 6</title>
+
+    <!--- IMPORTED STUFFFF -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+
+            <a class="navbar-brand" href="#home"> VISUALDEV</a>
+
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMenu">
+                <ul class="navbar-nav ml-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">HOME</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">ABOUT US</a>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <button class="nav-link dropdown-toggle" type="button" id="projectsDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">OUR PROJECTS</button>
+                        <div class="dropdown-menu" aria-labelledby="projectsDropdown">
+                            <a class="dropdown-item" href="#projects">Tugas Pa Reja</a>
+                            <a class="dropdown-item" href="#tugas-pa-igfar">Tugas Pa Igfar</a>
+                        </div>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="team-hero" id="home" aria-labelledby="team-title">
+            <div class="container">
+                <span class="team-background-type" aria-hidden="true">VISUALDEV</span>
+                <p class="team-kicker">The people behind VisualDev</p>
+                <h1 class="team-title" id="team-title">Meet the team</h1>
+                <p class="team-intro">Four High school students, working together to bring thoughtful ideas to life.</p>
+
+                <div class="row team-grid">
+                    <div class="col-6 col-md-3 mb-4">
+                        <article class="team-card" data-profile-index="0">
+                            <div class="team-photo-wrap">
+                                <img class="profile-chrisjohn" src="asset/Foto%20Profil/profilijon.png" alt="Chrisjohn" loading="lazy">
+                            </div>
+                            <h2 class="team-name">Chrisjohn</h2>
+                            <p class="team-role">Designer</p>
+                        </article>
+                    </div>
+                    <div class="col-6 col-md-3 mb-4">
+                        <article class="team-card" data-profile-index="1">
+                            <div class="team-photo-wrap">
+                                <img class="profile-rafka" src="asset/Foto%20Profil/profilrafka.png" alt="Rafka" loading="lazy">
+                            </div>
+                            <h2 class="team-name">Rafka</h2>
+                            <p class="team-role">Lead Designer</p>
+                        </article>
+                    </div>
+                    <div class="col-6 col-md-3 mb-4">
+                        <article class="team-card" data-profile-index="2">
+                            <div class="team-photo-wrap">
+                                <img class="profile-juno" src="asset/Foto%20Profil/profiljuno.png" alt="Juno" loading="lazy">
+                            </div>
+                            <h2 class="team-name">Juno</h2>
+                            <p class="team-role">Lead Web Developer</p>
+                        </article>
+                    </div>
+                    <div class="col-6 col-md-3 mb-4">
+                        <article class="team-card" data-profile-index="3">
+                            <div class="team-photo-wrap">
+                                <img class="profile-ariq" src="asset/Foto%20Profil/profilariq.png" alt="Ariq" loading="lazy">
+                            </div>
+                            <h2 class="team-name">Ariq</h2>
+                            <p class="team-role">Designer, Documentation</p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="profile-section" id="about" aria-label="About the team">
+            <div class="container-fluid profile-carousel-shell">
+                <div id="profileCarousel" class="carousel slide" data-ride="carousel" data-interval="false">
+                    <div class="carousel-inner">
+                        <div class="carousel-item active">
+                            <article class="profile-layout">
+                                <div class="profile-copy">
+                                    <p class="profile-bio">Chrisjohn combines visual storytelling with careful design decisions. He creates polished layouts and helps shape a consistent visual identity for every project.</p>
+                                    <a class="profile-contact" href="https://wa.me/6288809171462" target="_blank" rel="noopener noreferrer" aria-label="Contact Chrisjohn on WhatsApp">CONTACT ME</a>
+                                </div>
+                                <div class="profile-portrait profile-portrait--chrisjohn">
+                                    <img src="asset/Foto%20Profil/profilijon.png" alt="Chrisjohn" loading="lazy">
+                                    <div class="profile-title">
+                                        <h2>Chrisjhon Prabowo</h2>
+                                        <p class="profile-kicker">01 / Designer</p>
+                                    </div>
+                                </div>
+                                <aside class="profile-details">
+                                    <p class="profile-label">SKILLS &amp; EXPERIENCE</p>
+                                    <ul>
+                                        <li>CONTENT CREATOR</li>
+                                        <li>DRAWING</li>
+                                        <li>WRITING</li>
+                                    </ul>
+                                </aside>
+                                <p class="profile-page-indicator">01 / 04</p>
+                            </article>
+                        </div>
+
+                        <div class="carousel-item">
+                            <article class="profile-layout">
+                                <div class="profile-copy">
+                                    <p class="profile-bio">Hello, I'm Rafka! I'm 17 years old, Putra Pertiwi Vocational High School student. I'm interested in <span class="bio-highlight">graphic design</span>, and <span class="bio-highlight">editing</span>.</p>
+                                    <a class="profile-contact" href="https://wa.me/6285863758336" target="_blank" rel="noopener noreferrer" aria-label="Contact Rafka on WhatsApp">CONTACT ME</a>
+                                </div>
+                                <div class="profile-portrait">
+                                    <img src="asset/Foto%20Profil/profilrafka.png" alt="Rafka" loading="lazy">
+                                    <div class="profile-title">
+                                        <h2>RAFKA KHAIRULL ANAM</h2>
+                                        <p class="profile-kicker">02 / Lead Designer</p>
+                                    </div>
+                                </div>
+                                <aside class="profile-details">
+                                    <p class="profile-label">SKILL & EXPERIENCE</p>
+                                    <ul>
+                                        <li>GRAPHIC DESIGNER</li>
+                                        <li>EDITOR</li>
+                                        <li>PHOTOGRAPHER</li>
+                                        <li>WRITER</li>
+                                        <li>DRAWING</li>
+                                    </ul>
+                                </aside>
+                                <p class="profile-page-indicator">02 / 04</p>
+                            </article>
+                        </div>
+
+                        <div class="carousel-item">
+                            <article class="profile-layout">
+                                <div class="profile-copy">
+                                    <p class="profile-bio">Hello, I'm Juno! I'm 17 years old, Putra Pertiwi Vocational High School student. I'm interested in <span class="bio-highlight">web and game development</span> and programming languages such as <span class="bio-highlight">C++</span>, <span class="bio-highlight">Java</span>, and <span class="bio-highlight">Python</span>.</p>
+                                    <a class="profile-contact" href="https://wa.me/6287874854130" target="_blank" rel="noopener noreferrer" aria-label="Contact Juno on WhatsApp">CONTACT ME</a>
+                                </div>
+                                <div class="profile-portrait">
+                                    <img src="asset/Foto%20Profil/profiljuno.png" alt="Juno" loading="lazy">
+                                    <div class="profile-title">
+                                        <h2>THEODI JUNNO DENADI</h2>
+                                        <p class="profile-kicker">03 / Lead Web Developer</p>
+                                    </div>
+                                </div>
+                                <aside class="profile-details">
+                                    <p class="profile-label">SKILL & EXPERIENCE</p>
+                                    <ul>
+                                        <li>PYTHON</li>
+                                        <li>HTML</li>
+                                        <li>Bootstrap</li>
+                                        <li>GRAPHIC DESIGNER</li>
+                                    </ul>
+                                </aside>
+                                <p class="profile-page-indicator">03 / 04</p>
+                            </article>
+                        </div>
+
+                        <div class="carousel-item">
+                            <article class="profile-layout">
+                                <div class="profile-copy">
+                                    <p class="profile-bio">Hello, I'm Ariq! I'm 17 years old, Putra Pertiwi Vocational High School student. I'm interested in <span class="bio-highlight">video editing</span>, <span class="bio-highlight">photography</span>, and <span class="bio-highlight">graphic design</span>.</p>
+                                    <a class="profile-contact" href="https://wa.me/62895385129643" target="_blank" rel="noopener noreferrer" aria-label="Contact Ariq on WhatsApp">CONTACT ME</a>
+                                </div>
+                                <div class="profile-portrait">
+                                    <img src="asset/Foto%20Profil/profilariq.png" alt="Ariq" loading="lazy">
+                                    <div class="profile-title">
+                                        <h2>Hafizh Ariqah</h2>
+                                        <p class="profile-kicker">04 / Designer, Documenter</p>
+                                    </div>
+                                </div>
+                                <aside class="profile-details">
+                                    <p class="profile-label">SKILL & EXPERIENCE</p>
+                                    <ul>
+                                        <li>VIDEOGRAPHER</li>
+                                        <li>EDITOR</li>
+                                        <li>PHOTOGRAPHER</li>
+                                        <li>GRAPHIC DESIGNER</li>
+                                    </ul>
+                                </aside>
+                                <p class="profile-page-indicator">04 / 04</p>
+                            </article>
+                        </div>
+                    </div>
+
+                    <button class="carousel-control-prev profile-control" type="button" data-target="#profileCarousel" data-slide="prev" aria-label="Previous profile">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    </button>
+                    <button class="carousel-control-next profile-control" type="button" data-target="#profileCarousel" data-slide="next" aria-label="Next profile">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="reja-hero" id="projects" aria-labelledby="reja-title">
+            <div class="reja-heading">
+                <h1 id="reja-title">Tugas Pa Reja</h1>
+                <p class="reja-subtitle">Color Grading</p>
+            </div>
+
+            <div class="coverflow-wrap">
+                <div class="coverflow" id="colorGradingCoverflow" aria-label="Color grading videos">
+                    <button class="coverflow-card" type="button" aria-label="Play Juno color grading">
+                        <div class="coverflow-media">
+                            <video src="asset/Tugas%20Pa%20Reja/COLOR%20GRADING/colorjuno.mp4" muted loop playsinline preload="metadata"></video>
+                        </div>
+                        <h2>Juno</h2>
+                    </button>
+
+                    <button class="coverflow-card" type="button" aria-label="Play Ariq color grading">
+                        <div class="coverflow-media">
+                            <video src="asset/Tugas%20Pa%20Reja/COLOR%20GRADING/colorariq.mp4" muted loop playsinline preload="metadata"></video>
+                        </div>
+                        <h2>Ariq</h2>
+                    </button>
+
+                    <button class="coverflow-card" type="button" aria-label="Play Rafka color grading">
+                        <div class="coverflow-media">
+                            <video src="asset/Tugas%20Pa%20Reja/COLOR%20GRADING/colorrafka.mp4" muted loop playsinline preload="metadata"></video>
+                        </div>
+                        <h2>Rafka</h2>
+                    </button>
+
+                    <button class="coverflow-card" type="button" aria-label="Play Chrisjohn color grading">
+                        <div class="coverflow-media">
+                            <video src="asset/Tugas%20Pa%20Reja/COLOR%20GRADING/colorijon.mp4" muted loop playsinline preload="metadata"></video>
+                        </div>
+                        <h2>Chrisjohn</h2>
+                    </button>
+
+                    <button class="coverflow-arrow coverflow-arrow--prev" type="button" id="coverflowPrev" aria-label="Previous video">&lsaquo;</button>
+                    <button class="coverflow-arrow coverflow-arrow--next" type="button" id="coverflowNext" aria-label="Next video">&rsaquo;</button>
+                </div>
+
+                <div class="coverflow-audio-control">
+                    <button type="button" id="coverflowMute" aria-label="Unmute video" aria-pressed="false">
+                        <img id="coverflowMuteIcon" src="asset/icon/speaker-muted.png" alt="" aria-hidden="true">
+                    </button>
+                    <button type="button" id="coverflowPlay" aria-label="Pause video" aria-pressed="true">
+                        <img id="coverflowPlayIcon" src="asset/icon/pause.png" alt="" aria-hidden="true">
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="reja-hero reja-secondary" aria-label="Cutting, gimbal, and podcast projects">
+            <div class="reja-heading">
+                <p class="reja-subtitle">Cutting / Gimbal / Podcast</p>
+            </div>
+
+            <div class="coverflow-wrap">
+                <div class="coverflow coverflow--landscape" id="otherProjectsCoverflow" aria-label="Cutting, gimbal, and podcast videos">
+                    <div class="coverflow-card" data-category="CUTTING" data-youtube-id="YTG-A0Z4oA8" aria-label="Cutting video">
+                        <div class="coverflow-media">
+                            <button class="coverflow-poster-button" type="button" aria-label="Play Cutting on YouTube">
+                                <img src="https://i.ytimg.com/vi/YTG-A0Z4oA8/hqdefault.jpg" alt="" loading="lazy">
+                            </button>
+                        </div>
+                        <h2>Cutting</h2>
+                    </div>
+
+                    <div class="coverflow-card" data-category="GIMBAL" data-youtube-id="R2aTEpaJ8RE" aria-label="Gimbal video">
+                        <div class="coverflow-media">
+                            <button class="coverflow-poster-button" type="button" aria-label="Play Gimbal on YouTube">
+                                <img src="https://i.ytimg.com/vi/R2aTEpaJ8RE/hqdefault.jpg" alt="" loading="lazy">
+                            </button>
+                        </div>
+                        <h2>Gimbal</h2>
+                    </div>
+
+                    <div class="coverflow-card" data-category="PODCAST" data-youtube-id="Fp76hrcS-jk" aria-label="Podcast video">
+                        <div class="coverflow-media">
+                            <button class="coverflow-poster-button" type="button" aria-label="Play Podcast on YouTube">
+                                <img src="https://i.ytimg.com/vi/Fp76hrcS-jk/hqdefault.jpg" alt="" loading="lazy">
+                            </button>
+                        </div>
+                        <h2>Podcast</h2>
+                    </div>
+
+                    <button class="coverflow-arrow coverflow-arrow--prev" type="button" id="otherProjectsPrev" aria-label="Previous video">&lsaquo;</button>
+                    <button class="coverflow-arrow coverflow-arrow--next" type="button" id="otherProjectsNext" aria-label="Next video">&rsaquo;</button>
+                </div>
+
+                <p class="coverflow-category-label" id="otherProjectCategory">CUTTING</p>
+            </div>
+        </section>
+
+        <section class="igfar-gallery" id="tugas-pa-igfar" aria-labelledby="igfar-title">
+            <div class="igfar-container">
+                <header class="igfar-heading">
+                    <h2 id="igfar-title">Tugas Pa Igfar</h2>
+                    <p class="igfar-intro">A gallery of visual projects made by our team.</p>
+                </header>
+
+                <div class="igfar-filter-bar">
+                    <h3>Filter Projects</h3>
+                    <label class="igfar-filter">
+                        <span>Project</span>
+                        <select id="igfarProjectFilter" aria-label="Filter by project type">
+                            <option value="all">All projects</option>
+                            <option value="AI Binatang">AI Binatang</option>
+                            <option value="Cover Novel">Cover Novel</option>
+                            <option value="Mobil">Mobil</option>
+                            <option value="Poster Iklan">Poster Iklan</option>
+                        </select>
+                    </label>
+                    <label class="igfar-filter">
+                        <span>Creator</span>
+                        <select id="igfarCreatorFilter" aria-label="Filter by creator">
+                            <option value="all">All creators</option>
+                            <option value="Ariq">Hafizh Ariqah</option>
+                            <option value="Chrisjohn">Chrisjhon Prabowo</option>
+                            <option value="Juno">Theodi Junno Denadi</option>
+                            <option value="Rafka">Rafka Khairull Anam</option>
+                        </select>
+                    </label>
+                    <button class="igfar-reset" id="igfarReset" type="button">Reset filters</button>
+                </div>
+
+                <p class="igfar-result-count" id="igfarResultCount" aria-live="polite"></p>
+                <div class="igfar-gallery-grid" id="igfarGallery"></div>
+                <p class="igfar-empty-state" id="igfarEmptyState" hidden>No projects match these filters.</p>
+            </div>
+        </section>
+    </main>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
