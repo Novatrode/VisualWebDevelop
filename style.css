@@ -587,20 +587,6 @@ body {
 		grid-row: 1;
 		height: clamp(380px, 58vh, 500px);
 	}
-	.profile-portrait img {
-		width: min(100%, 340px);
-		max-width: 100%;
-		height: calc(100% - 7rem);
-		transform: none;
-	}
-	.profile-title {
-		top: clamp(4.5rem, 10vh, 5.5rem);
-		left: 0;
-		z-index: 3;
-		width: 100%;
-		transform: none;
-		align-items: center;
-	}
 	.profile-title h2 {
 		max-width: 100%;
 		font-size: clamp(1.8rem, 7vw, 2.8rem);
@@ -609,7 +595,6 @@ body {
 		overflow-wrap: anywhere;
 		transform: none;
 	}
-	.profile-kicker { margin: .35rem 0 0; text-align: center; }
 	.profile-details {
 		grid-column: 1;
 		grid-row: 2;
@@ -619,7 +604,6 @@ body {
 		margin: 0 auto;
 	}
 	.profile-details::before { right: -2rem; }
-	.profile-details ul { columns: 1; }
 }
 
 /* Padding ngasih ruang di sekitar dua carousel Pa Reja. */
