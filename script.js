@@ -200,73 +200,6 @@ initializeCoverflow({
 	next: '#otherProjectsNext'
 });
 
-// Nama folder bisa beda, jadi nama yang mau ditampilin disimpen di sini.
-const igfarCreatorDisplayNames = {
-	Ariq: 'Hafizh Ariqah',
-	Chrisjohn: 'Chrisjhon Prabowo',
-	Juno: 'Theodi Junno Denadi',
-	Rafka: 'Rafka Khairull Anam'
-};
-
-// Tiap grup nyimpen nama proyek, folder, orang, dan nama file gambarnya.
-const igfarProjectGroups = [
-	{
-		type: 'AI Binatang',
-		folder: 'AI Binatang',
-		creators: [
-			{ name: 'Ariq', folder: 'Ariq', files: ['1.jpg', '2.jpg', '3.jpg'] },
-			{ name: 'Chrisjohn', folder: 'Chrishjon', files: ['1.JPG', '2.JPG', '3.JPG'] },
-			{ name: 'Juno', folder: 'Juno', files: ['1.jpg', '2.jpg', '3.jpg'] },
-			{ name: 'Rafka', folder: 'Rafka', files: ['1.png', '2.png', '3.jpeg'] }
-		]
-	},
-	{
-		type: 'AI Cover Novel',
-		folder: 'Cover Novel',
-		creators: [
-			{ name: 'Ariq', folder: 'Ariq', files: ['1796178374189.jpg'] },
-			{ name: 'Chrisjohn', folder: 'Chrishjon', files: ['IMG_6368.JPG'] },
-			{ name: 'Juno', folder: 'Juno', files: ['1796542399291.jpg'] },
-			{ name: 'Rafka', folder: 'Rafka', files: ['Cover.png'] }
-		]
-	},
-	{
-		type: 'AI Locomotif',
-		folder: 'Mobil',
-		creators: [
-			{ name: 'Ariq', folder: 'Ariq', files: ['1.jpg', '2.jpg', '3.jpg'] },
-			{ name: 'Chrisjohn', folder: 'Chrisjohn', files: ['1.jpg', '2.jpg', '3.jpg'] },
-			{ name: 'Juno', folder: 'Juno', files: ['1.jpg', '2.jpg', '3.jpg'] },
-			{ name: 'Rafka', folder: 'Rafka', files: ['1.png', '2.png', '3.png'] }
-		]
-	},
-	{
-		type: 'AI Poster Iklan',
-		folder: 'Poster iklan',
-		creators: [
-			{ name: 'Ariq', folder: 'Ariq', files: ['1.jpg', '2.jpg', '3.jpg'] },
-			{ name: 'Chrisjohn', folder: 'Chrishjohn', files: ['1.JPG', '2.JPG', '3.JPG'] },
-			{ name: 'Juno', folder: 'Juno', files: ['1.jpg', '2.jpg', '3.jpg'] },
-			{ name: 'Rafka', folder: 'Rafka', files: ['1.png', '2.png', 'Gemini_Generated_Image.jpeg'] }
-		]
-	}
-];
-
-// Daftar bertingkat tadi diratain jadi satu list biar gampang dibuat kartu galeri.
-const igfarItems = [];
-igfarProjectGroups.forEach((group) => {
-	group.creators.forEach((creator) => {
-		creator.files.forEach((file) => {
-			igfarItems.push({
-				project: group.type,
-				creator: creator.name,
-				file,
-				src: `asset/Tugas Pa Igfar/${group.folder}/${creator.folder}/${file}`
-			});
-		});
-	});
-});
-
 const igfarGallery = document.querySelector('#igfarGallery');
 
 if (igfarGallery) {
@@ -276,37 +209,6 @@ if (igfarGallery) {
 	const resetFilters = document.querySelector('#igfarReset');
 	const resultCount = document.querySelector('#igfarResultCount');
 	const emptyState = document.querySelector('#igfarEmptyState');
-
-	// Bikin elemen HTML buat satu gambar, nama proyek, dan nama pembuat.
-	const createIgfarCard = (item) => {
-		const card = document.createElement('article');
-		card.className = 'igfar-card';
-		card.dataset.project = item.project;
-		card.dataset.creator = item.creator;
-
-		const image = document.createElement('img');
-		image.src = encodeURI(item.src);
-		image.alt = `Karya ${item.project} oleh ${igfarCreatorDisplayNames[item.creator]}`;
-		image.loading = 'lazy';
-
-		const metadata = document.createElement('div');
-		metadata.className = 'igfar-card-metadata';
-
-		const projectTag = document.createElement('span');
-		projectTag.className = 'igfar-project-tag';
-		projectTag.dataset.project = item.project;
-		projectTag.textContent = item.project;
-
-		const creatorName = document.createElement('p');
-		creatorName.className = 'igfar-creator-name';
-		creatorName.textContent = igfarCreatorDisplayNames[item.creator];
-
-		metadata.append(projectTag, creatorName);
-		card.append(image, metadata);
-		return card;
-	};
-
-	igfarItems.forEach((item) => igfarGallery.append(createIgfarCard(item)));
 
 	// Cek proyek dan pembuatnya; kartu yang nggak cocok dikasih hidden.
 	const applyIgfarFilters = () => {

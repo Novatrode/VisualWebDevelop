@@ -196,38 +196,16 @@ body {
 	background: var(--navy);
 }
 
-/* Lebar/tinggi tiap foto beda-beda biar posisi orangnya pas di dalam frame. */
-.profile-chrisjohn {
-    display: block;
-    width: 170%;
-    height: 180%;
-    object-fit: contain;
-    object-position: center bottom;
+/* Samakan tinggi foto; rasio aslinya tetap dipertahankan dan bagian bawah sejajar. */
+.team-photo-wrap img {
+	display: block;
+	width: auto;
+	height: 135%;
+	max-width: none;
+	object-fit: contain;
+	object-position: center bottom;
 }
-
-.profile-rafka {
-    display: block;
-    width: 190%;
-    height: 150%;
-    object-fit: contain;
-    object-position: center bottom;
-}
-
-.profile-juno {
-    display: block;
-    width: 160%;
-    height: 145%;
-    object-fit: contain;
-    object-position: center bottom;
-}
-
-.profile-ariq {
-    display: block;
-    width: 160%;
-    height: 150%;
-    object-fit: contain;
-    object-position: center bottom;
-}
+.team-photo-wrap .profile-chrisjohn { height: 165%; }
 
 /* Ukuran teks ikut layar, overflow-wrap mecah kata panjang biar nggak keluar kartu. */
 .team-name {
@@ -499,6 +477,10 @@ body {
 	.team-hero > .container { width: calc(100% - 16px); }
 	.team-intro { margin-bottom: 2rem; }
 	.team-photo-wrap { height: clamp(260px, 48vw, 360px); }
+	.team-background-type {
+		top: clamp(1.5rem, 6vw, 2.5rem);
+		font-size: clamp(2rem, 13vw, 4.5rem);
+	}
 }
 
 /* Aturan ini baru jalan di layar maksimal 420px, biar kartu nggak makan tempat. */
@@ -593,6 +575,7 @@ body {
 		grid-row: 1;
 		height: clamp(380px, 58vh, 500px);
 	}
+	.profile-portrait img { height: 100%; }
 	.profile-title h2 {
 		max-width: 100%;
 		font-size: clamp(1.8rem, 7vw, 2.8rem);
@@ -769,9 +752,10 @@ body {
 .igfar-project-tag { display: inline-flex; padding: .22rem .45rem; border: 1px solid rgb(41 53 60 / 20%); border-radius: 2px; background: var(--project-color); color: var(--project-text); font-size: .65rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
 .igfar-project-tag[data-project="AI Binatang"] { --project-color: var(--light-blue); --project-text: var(--navy); }
 .igfar-project-tag[data-project="AI Cover Novel"] { --project-color: var(--pale-blue); --project-text: var(--navy); }
-.igfar-project-tag[data-project="AI Locomotif"] { --project-color: var(--navy); --project-text: var(--pale-blue); }
+.igfar-project-tag[data-project="AI Otomotif"] { --project-color: var(--navy); --project-text: var(--pale-blue); }
 .igfar-project-tag[data-project="AI Poster Iklan"] { --project-color: var(--slate); --project-text: var(--pale-blue); }
 .igfar-creator-name { margin: 0; color: var(--navy); font-size: .9rem; font-weight: 700; }
+.igfar-card-description { margin: 0; color: var(--slate); font-size: .78rem; line-height: 1.5; }
 
 /* Flex ngejejerin filter; flex-wrap mindahin ke baris baru kalau ruangnya kurang. */
 .igfar-filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; padding: 1rem 0; border-bottom: 1px solid rgb(41 53 60 / 24%); }
