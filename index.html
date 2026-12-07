@@ -73,7 +73,7 @@
                                 <img class="profile-rafka" src="asset/Foto%20Profil/profilrafka.png" alt="Rafka" loading="lazy">
                             </div>
                             <h2 class="team-name">Rafka</h2>
-                            <p class="team-role">Lead Designer</p>
+                            <p class="team-role">Web Developer</p>
                         </article>
                     </div>
                     <div class="col-6 col-md-3 mb-4">
@@ -673,6 +673,26 @@
                 </div>
                 <p class="igfar-empty-state" id="igfarEmptyState" hidden>Tidak ada proyek yang cocok dengan filter ini.</p>
             </div>
+            <dialog class="igfar-lightbox" id="igfarLightbox" aria-labelledby="igfarLightboxProject" aria-describedby="igfarLightboxDescription">
+                <button class="igfar-lightbox-close" id="igfarLightboxClose" type="button" aria-label="Close image preview">&times;</button>
+                <div class="igfar-lightbox-layout">
+                    <div class="igfar-lightbox-stage">
+                        <button class="igfar-lightbox-nav igfar-lightbox-prev" id="igfarLightboxPrev" type="button" aria-label="Previous project image">
+                            <span aria-hidden="true">&#8249;</span>
+                        </button>
+                        <img id="igfarLightboxImage" alt="">
+                        <button class="igfar-lightbox-nav igfar-lightbox-next" id="igfarLightboxNext" type="button" aria-label="Next project image">
+                            <span aria-hidden="true">&#8250;</span>
+                        </button>
+                    </div>
+                    <div class="igfar-lightbox-copy" aria-live="polite">
+                        <p class="igfar-project-tag" id="igfarLightboxProject"></p>
+                        <h3 class="igfar-lightbox-creator" id="igfarLightboxCreator"></h3>
+                        <p class="igfar-card-description" id="igfarLightboxDescription"></p>
+                        <p class="igfar-lightbox-hint">Use the arrow keys or swipe to browse.</p>
+                    </div>
+                </div>
+            </dialog>
         </section>
     </main>
 

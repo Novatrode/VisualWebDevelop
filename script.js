@@ -209,6 +209,107 @@ if (igfarGallery) {
 	const resetFilters = document.querySelector('#igfarReset');
 	const resultCount = document.querySelector('#igfarResultCount');
 	const emptyState = document.querySelector('#igfarEmptyState');
+	const lightbox = document.querySelector('#igfarLightbox');
+	const lightboxImage = document.querySelector('#igfarLightboxImage');
+	const lightboxProject = document.querySelector('#igfarLightboxProject');
+	const lightboxCreator = document.querySelector('#igfarLightboxCreator');
+	const lightboxDescription = document.querySelector('#igfarLightboxDescription');
+	const lightboxClose = document.querySelector('#igfarLightboxClose');
+	const lightboxPrevious = document.querySelector('#igfarLightboxPrev');
+	const lightboxNext = document.querySelector('#igfarLightboxNext');
+	const lightboxStage = document.querySelector('.igfar-lightbox-stage');
+	const igfarCards = Array.from(igfarGallery.querySelectorAll('.igfar-card'));
+	let lightboxCards = [];
+	let lightboxIndex = 0;
+	let lightboxOpener = null;
+	let swipeStartX = null;
+
+	igfarCards.forEach((card) => {
+		const creator = card.querySelector('.igfar-creator-name').textContent.trim();
+		const description = card.querySelector('.igfar-card-description').textContent.trim();
+		card.tabIndex = 0;
+		card.setAttribute('role', 'button');
+		card.setAttribute('aria-haspopup', 'dialog');
+		card.setAttribute('aria-controls', lightbox.id);
+		card.setAttribute('aria-label', `View ${creator}'s project image: ${description}`);
+	});
+
+	const updateLightbox = () => {
+		const card = lightboxCards[lightboxIndex];
+		const image = card.querySelector('img');
+		lightboxImage.src = image.currentSrc || image.src;
+		lightboxImage.alt = image.alt;
+		lightboxProject.textContent = card.dataset.project;
+		lightboxProject.dataset.project = card.dataset.project;
+		lightboxCreator.textContent = card.querySelector('.igfar-creator-name').textContent;
+		lightboxDescription.textContent = card.querySelector('.igfar-card-description').textContent;
+		lightboxPrevious.disabled = lightboxCards.length < 2;
+		lightboxNext.disabled = lightboxCards.length < 2;
+	};
+
+	const openLightbox = (card) => {
+		lightboxCards = igfarCards.filter((item) => !item.hidden);
+		lightboxIndex = lightboxCards.indexOf(card);
+		if (lightboxIndex < 0) return;
+		lightboxOpener = card;
+		updateLightbox();
+		lightbox.showModal();
+	};
+
+	const moveLightbox = (direction) => {
+		if (lightboxCards.length < 2) return;
+		lightboxIndex = (lightboxIndex + direction + lightboxCards.length) % lightboxCards.length;
+		updateLightbox();
+	};
+
+	igfarGallery.addEventListener('click', (event) => {
+		const card = event.target instanceof Element ? event.target.closest('.igfar-card') : null;
+		if (card && !card.hidden) openLightbox(card);
+	});
+
+	igfarGallery.addEventListener('keydown', (event) => {
+		const card = event.target instanceof Element ? event.target.closest('.igfar-card') : null;
+		if (!card || card.hidden || !['Enter', ' '].includes(event.key)) return;
+		event.preventDefault();
+		openLightbox(card);
+	});
+
+	lightboxClose.addEventListener('click', () => lightbox.close());
+	lightboxPrevious.addEventListener('click', () => moveLightbox(-1));
+	lightboxNext.addEventListener('click', () => moveLightbox(1));
+	lightbox.addEventListener('click', (event) => {
+		if (event.target === lightbox) lightbox.close();
+	});
+	lightbox.addEventListener('close', () => {
+		lightboxImage.removeAttribute('src');
+		lightboxOpener?.focus();
+		lightboxOpener = null;
+	});
+	lightbox.addEventListener('keydown', (event) => {
+		if (event.key === 'Escape') {
+			event.preventDefault();
+			lightbox.close();
+		} else if (event.key === 'ArrowLeft') {
+			event.preventDefault();
+			moveLightbox(-1);
+		} else if (event.key === 'ArrowRight') {
+			event.preventDefault();
+			moveLightbox(1);
+		}
+	});
+	lightboxStage.addEventListener('touchstart', (event) => {
+		swipeStartX = event.changedTouches[0]?.clientX ?? null;
+	}, { passive: true });
+	lightboxStage.addEventListener('touchend', (event) => {
+		const touch = event.changedTouches[0];
+		if (swipeStartX === null || !touch) return;
+		const distance = touch.clientX - swipeStartX;
+		swipeStartX = null;
+		if (Math.abs(distance) >= 50) moveLightbox(distance < 0 ? 1 : -1);
+	}, { passive: true });
+	lightboxStage.addEventListener('touchcancel', () => {
+		swipeStartX = null;
+	}, { passive: true });
 
 	// Cek proyek dan pembuatnya; kartu yang nggak cocok dikasih hidden.
 	const applyIgfarFilters = () => {

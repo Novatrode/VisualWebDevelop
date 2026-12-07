@@ -747,7 +747,7 @@ body {
 .igfar-intro { margin: .9rem 0 0; color: var(--slate); font-size: .95rem; }
 
 .igfar-filter-bar h3 { margin: 0 auto 0 0; color: var(--navy); font: 800 clamp(1.25rem, 2vw, 1.7rem)/1 Inter, "Segoe UI", Arial, sans-serif; letter-spacing: -.03em; }
-.igfar-card { min-width: 0; overflow: hidden; background: var(--pale-blue); }
+.igfar-card { min-width: 0; overflow: hidden; background: var(--pale-blue); cursor: zoom-in; transition: box-shadow .2s ease; }
 .igfar-card-metadata { display: flex; flex-direction: column; align-items: flex-start; gap: .35rem; padding-top: .65rem; }
 .igfar-project-tag { display: inline-flex; padding: .22rem .45rem; border: 1px solid rgb(41 53 60 / 20%); border-radius: 2px; background: var(--project-color); color: var(--project-text); font-size: .65rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
 .igfar-project-tag[data-project="AI Binatang"] { --project-color: var(--light-blue); --project-text: var(--navy); }
@@ -770,7 +770,57 @@ body {
 .igfar-card[hidden] { display: none; }
 .igfar-card img { width: 100%; aspect-ratio: 4 / 3; display: block; object-fit: contain; background: var(--pale-blue); transition: transform .3s ease; }
 .igfar-card:hover img { transform: scale(1.025); }
+.igfar-card:focus-visible { outline: 3px solid var(--slate); outline-offset: 3px; }
 .igfar-empty-state { padding: 3rem 0; color: var(--slate); text-align: center; }
+
+.igfar-lightbox {
+	width: min(1000px, calc(100vw - 2rem));
+	max-width: none;
+	max-height: calc(100vh - 2rem);
+	max-height: calc(100dvh - 2rem);
+	margin: auto;
+	padding: 0;
+	overflow: hidden;
+	border: 1px solid rgb(223 235 246 / 40%);
+	background: var(--pale-blue);
+	color: var(--navy);
+}
+.igfar-lightbox::backdrop { background: rgb(16 24 29 / 82%); backdrop-filter: blur(4px); }
+.igfar-lightbox-layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1.4fr) minmax(230px, .6fr);
+	width: 100%;
+	height: min(78vh, 720px);
+	height: min(78dvh, 720px);
+}
+.igfar-lightbox-stage { position: relative; display: grid; min-width: 0; min-height: 0; place-items: center; background: var(--navy); }
+.igfar-lightbox-stage img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.igfar-lightbox-copy { align-self: center; padding: clamp(1.25rem, 3vw, 2.25rem); }
+.igfar-lightbox-copy .igfar-project-tag { margin: 0 0 1rem; }
+.igfar-lightbox-creator { margin: 0 0 .75rem; color: var(--navy); font-size: clamp(1.25rem, 2vw, 1.8rem); line-height: 1.1; }
+.igfar-lightbox-copy .igfar-card-description { font-size: .95rem; }
+.igfar-lightbox-hint { margin: 1.5rem 0 0; color: var(--slate); font-size: .7rem; }
+.igfar-lightbox-close,
+.igfar-lightbox-nav {
+	position: absolute;
+	z-index: 2;
+	display: grid;
+	width: 44px;
+	height: 44px;
+	place-items: center;
+	border: 1px solid rgb(223 235 246 / 55%);
+	border-radius: 50%;
+	background: var(--navy);
+	color: var(--pale-blue);
+	cursor: pointer;
+}
+.igfar-lightbox-close { top: .75rem; right: .75rem; font-size: 1.6rem; line-height: 1; }
+.igfar-lightbox-nav { top: 50%; transform: translateY(-50%); font-size: 2rem; line-height: 1; }
+.igfar-lightbox-prev { left: .75rem; }
+.igfar-lightbox-next { right: .75rem; }
+.igfar-lightbox button:hover,
+.igfar-lightbox button:focus-visible { background: var(--slate); }
+.igfar-lightbox button:focus-visible { outline: 2px solid var(--pale-blue); outline-offset: 3px; }
 
 /* Di bawah 992px, jumlah kolom turun jadi tiga. */
 @media (max-width: 991.98px) {
@@ -790,4 +840,17 @@ body {
 	.igfar-filter { flex: 1 1 44%; min-width: 0; }
 	.igfar-filter select { min-width: 0; width: 100%; }
 	.igfar-reset { flex: 1 1 100%; }
+}
+
+@media (max-width: 575.98px) {
+	.igfar-lightbox { width: calc(100vw - 1rem); max-height: calc(100vh - 1rem); max-height: calc(100dvh - 1rem); }
+	.igfar-lightbox-layout {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: minmax(0, 1fr) auto;
+		height: min(88vh, 780px);
+		height: min(88dvh, 780px);
+	}
+	.igfar-lightbox-stage img { min-height: 0; }
+	.igfar-lightbox-copy { padding: 1rem 1.25rem 1.25rem; }
+	.igfar-lightbox-hint { margin-top: .75rem; }
 }
