@@ -200,73 +200,6 @@ initializeCoverflow({
 	next: '#otherProjectsNext'
 });
 
-// Nama folder bisa beda, jadi nama yang mau ditampilin disimpen di sini.
-const igfarCreatorDisplayNames = {
-	Ariq: 'Hafizh Ariqah',
-	Chrisjohn: 'Chrisjhon Prabowo',
-	Juno: 'Theodi Junno Denadi',
-	Rafka: 'Rafka Khairull Anam'
-};
-
-// Tiap grup nyimpen nama proyek, folder, orang, dan nama file gambarnya.
-const igfarProjectGroups = [
-	{
-		type: 'AI Binatang',
-		folder: 'AI Binatang',
-		creators: [
-			{ name: 'Ariq', folder: 'Ariq', files: ['1.jpg', '2.jpg', '3.jpg'] },
-			{ name: 'Chrisjohn', folder: 'Chrishjon', files: ['1.JPG', '2.JPG', '3.JPG'] },
-			{ name: 'Juno', folder: 'Juno', files: ['1.jpg', '2.jpg', '3.jpg'] },
-			{ name: 'Rafka', folder: 'Rafka', files: ['1.png', '2.png', '3.jpeg'] }
-		]
-	},
-	{
-		type: 'AI Cover Novel',
-		folder: 'Cover Novel',
-		creators: [
-			{ name: 'Ariq', folder: 'Ariq', files: ['1796178374189.jpg'] },
-			{ name: 'Chrisjohn', folder: 'Chrishjon', files: ['IMG_6368.JPG'] },
-			{ name: 'Juno', folder: 'Juno', files: ['1796542399291.jpg'] },
-			{ name: 'Rafka', folder: 'Rafka', files: ['Cover.png'] }
-		]
-	},
-	{
-		type: 'AI Locomotif',
-		folder: 'Mobil',
-		creators: [
-			{ name: 'Ariq', folder: 'Ariq', files: ['1.jpg', '2.jpg', '3.jpg'] },
-			{ name: 'Chrisjohn', folder: 'Chrisjohn', files: ['1.jpg', '2.jpg', '3.jpg'] },
-			{ name: 'Juno', folder: 'Juno', files: ['1.jpg', '2.jpg', '3.jpg'] },
-			{ name: 'Rafka', folder: 'Rafka', files: ['1.png', '2.png', '3.png'] }
-		]
-	},
-	{
-		type: 'AI Poster Iklan',
-		folder: 'Poster iklan',
-		creators: [
-			{ name: 'Ariq', folder: 'Ariq', files: ['1.jpg', '2.jpg', '3.jpg'] },
-			{ name: 'Chrisjohn', folder: 'Chrishjohn', files: ['1.JPG', '2.JPG', '3.JPG'] },
-			{ name: 'Juno', folder: 'Juno', files: ['1.jpg', '2.jpg', '3.jpg'] },
-			{ name: 'Rafka', folder: 'Rafka', files: ['1.png', '2.png', 'Gemini_Generated_Image.jpeg'] }
-		]
-	}
-];
-
-// Daftar bertingkat tadi diratain jadi satu list biar gampang dibuat kartu galeri.
-const igfarItems = [];
-igfarProjectGroups.forEach((group) => {
-	group.creators.forEach((creator) => {
-		creator.files.forEach((file) => {
-			igfarItems.push({
-				project: group.type,
-				creator: creator.name,
-				file,
-				src: `asset/Tugas Pa Igfar/${group.folder}/${creator.folder}/${file}`
-			});
-		});
-	});
-});
-
 const igfarGallery = document.querySelector('#igfarGallery');
 
 if (igfarGallery) {
@@ -276,37 +209,107 @@ if (igfarGallery) {
 	const resetFilters = document.querySelector('#igfarReset');
 	const resultCount = document.querySelector('#igfarResultCount');
 	const emptyState = document.querySelector('#igfarEmptyState');
+	const lightbox = document.querySelector('#igfarLightbox');
+	const lightboxImage = document.querySelector('#igfarLightboxImage');
+	const lightboxProject = document.querySelector('#igfarLightboxProject');
+	const lightboxCreator = document.querySelector('#igfarLightboxCreator');
+	const lightboxDescription = document.querySelector('#igfarLightboxDescription');
+	const lightboxClose = document.querySelector('#igfarLightboxClose');
+	const lightboxPrevious = document.querySelector('#igfarLightboxPrev');
+	const lightboxNext = document.querySelector('#igfarLightboxNext');
+	const lightboxStage = document.querySelector('.igfar-lightbox-stage');
+	const igfarCards = Array.from(igfarGallery.querySelectorAll('.igfar-card'));
+	let lightboxCards = [];
+	let lightboxIndex = 0;
+	let lightboxOpener = null;
+	let swipeStartX = null;
 
-	// Bikin elemen HTML buat satu gambar, nama proyek, dan nama pembuat.
-	const createIgfarCard = (item) => {
-		const card = document.createElement('article');
-		card.className = 'igfar-card';
-		card.dataset.project = item.project;
-		card.dataset.creator = item.creator;
+	igfarCards.forEach((card) => {
+		const creator = card.querySelector('.igfar-creator-name').textContent.trim();
+		const description = card.querySelector('.igfar-card-description').textContent.trim();
+		card.tabIndex = 0;
+		card.setAttribute('role', 'button');
+		card.setAttribute('aria-haspopup', 'dialog');
+		card.setAttribute('aria-controls', lightbox.id);
+		card.setAttribute('aria-label', `View ${creator}'s project image: ${description}`);
+	});
 
-		const image = document.createElement('img');
-		image.src = encodeURI(item.src);
-		image.alt = `Karya ${item.project} oleh ${igfarCreatorDisplayNames[item.creator]}`;
-		image.loading = 'lazy';
-
-		const metadata = document.createElement('div');
-		metadata.className = 'igfar-card-metadata';
-
-		const projectTag = document.createElement('span');
-		projectTag.className = 'igfar-project-tag';
-		projectTag.dataset.project = item.project;
-		projectTag.textContent = item.project;
-
-		const creatorName = document.createElement('p');
-		creatorName.className = 'igfar-creator-name';
-		creatorName.textContent = igfarCreatorDisplayNames[item.creator];
-
-		metadata.append(projectTag, creatorName);
-		card.append(image, metadata);
-		return card;
+	const updateLightbox = () => {
+		const card = lightboxCards[lightboxIndex];
+		const image = card.querySelector('img');
+		lightboxImage.src = image.currentSrc || image.src;
+		lightboxImage.alt = image.alt;
+		lightboxProject.textContent = card.dataset.project;
+		lightboxProject.dataset.project = card.dataset.project;
+		lightboxCreator.textContent = card.querySelector('.igfar-creator-name').textContent;
+		lightboxDescription.textContent = card.querySelector('.igfar-card-description').textContent;
+		lightboxPrevious.disabled = lightboxCards.length < 2;
+		lightboxNext.disabled = lightboxCards.length < 2;
 	};
 
-	igfarItems.forEach((item) => igfarGallery.append(createIgfarCard(item)));
+	const openLightbox = (card) => {
+		lightboxCards = igfarCards.filter((item) => !item.hidden);
+		lightboxIndex = lightboxCards.indexOf(card);
+		if (lightboxIndex < 0) return;
+		lightboxOpener = card;
+		updateLightbox();
+		lightbox.showModal();
+	};
+
+	const moveLightbox = (direction) => {
+		if (lightboxCards.length < 2) return;
+		lightboxIndex = (lightboxIndex + direction + lightboxCards.length) % lightboxCards.length;
+		updateLightbox();
+	};
+
+	igfarGallery.addEventListener('click', (event) => {
+		const card = event.target instanceof Element ? event.target.closest('.igfar-card') : null;
+		if (card && !card.hidden) openLightbox(card);
+	});
+
+	igfarGallery.addEventListener('keydown', (event) => {
+		const card = event.target instanceof Element ? event.target.closest('.igfar-card') : null;
+		if (!card || card.hidden || !['Enter', ' '].includes(event.key)) return;
+		event.preventDefault();
+		openLightbox(card);
+	});
+
+	lightboxClose.addEventListener('click', () => lightbox.close());
+	lightboxPrevious.addEventListener('click', () => moveLightbox(-1));
+	lightboxNext.addEventListener('click', () => moveLightbox(1));
+	lightbox.addEventListener('click', (event) => {
+		if (event.target === lightbox) lightbox.close();
+	});
+	lightbox.addEventListener('close', () => {
+		lightboxImage.removeAttribute('src');
+		lightboxOpener?.focus();
+		lightboxOpener = null;
+	});
+	lightbox.addEventListener('keydown', (event) => {
+		if (event.key === 'Escape') {
+			event.preventDefault();
+			lightbox.close();
+		} else if (event.key === 'ArrowLeft') {
+			event.preventDefault();
+			moveLightbox(-1);
+		} else if (event.key === 'ArrowRight') {
+			event.preventDefault();
+			moveLightbox(1);
+		}
+	});
+	lightboxStage.addEventListener('touchstart', (event) => {
+		swipeStartX = event.changedTouches[0]?.clientX ?? null;
+	}, { passive: true });
+	lightboxStage.addEventListener('touchend', (event) => {
+		const touch = event.changedTouches[0];
+		if (swipeStartX === null || !touch) return;
+		const distance = touch.clientX - swipeStartX;
+		swipeStartX = null;
+		if (Math.abs(distance) >= 50) moveLightbox(distance < 0 ? 1 : -1);
+	}, { passive: true });
+	lightboxStage.addEventListener('touchcancel', () => {
+		swipeStartX = null;
+	}, { passive: true });
 
 	// Cek proyek dan pembuatnya; kartu yang nggak cocok dikasih hidden.
 	const applyIgfarFilters = () => {
