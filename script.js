@@ -19,6 +19,9 @@ const initializeCoverflow = (options) => {
 	const muteIcon = options.muteIcon ? document.querySelector(options.muteIcon) : null;
 	const playButton = options.play ? document.querySelector(options.play) : null;
 	const playIcon = options.playIcon ? document.querySelector(options.playIcon) : null;
+	const timeline = options.timeline ? document.querySelector(options.timeline) : null;
+	const timelineImage = timeline ? timeline.querySelector('img') : null;
+	const timelineLabel = timeline ? timeline.querySelector('figcaption') : null;
 	const audioControls = muteButton ? muteButton.closest('.coverflow-audio-control') : null;
 	let activeIndex = 0;
 	let isMuted = true;
@@ -74,6 +77,13 @@ const initializeCoverflow = (options) => {
 	// Nomornya nentuin kartu tengah, kartu samping, video yang jalan, dan labelnya.
 	const updateCoverflow = (index) => {
 		activeIndex = (index + cards.length) % cards.length;
+		const activeCard = cards[activeIndex];
+		if (timelineImage && timelineLabel && activeCard.dataset.timeline) {
+			const creator = activeCard.querySelector('h2').textContent.trim();
+			timelineImage.src = activeCard.dataset.timeline;
+			timelineImage.alt = `Timeline color grading ${creator}`;
+			timelineLabel.textContent = `Timeline ${creator}`;
+		}
 		let activeVideo;
 		let activeYouTubePlayer = false;
 
@@ -190,7 +200,8 @@ initializeCoverflow({
 	mute: '#coverflowMute',
 	muteIcon: '#coverflowMuteIcon',
 	play: '#coverflowPlay',
-	playIcon: '#coverflowPlayIcon'
+	playIcon: '#coverflowPlayIcon',
+	timeline: '#colorGradingTimeline'
 });
 
 // Setup kedua buat carousel YouTube; nggak perlu tombol mute/play lokal karena kontrolnya dari YouTube.
@@ -212,54 +223,39 @@ if (igfarGallery) {
 	const lightbox = document.querySelector('#igfarLightbox');
 	const lightboxImage = document.querySelector('#igfarLightboxImage');
 	const lightboxProject = document.querySelector('#igfarLightboxProject');
+	const lightboxTitle = document.querySelector('#igfarLightboxTitle');
 	const lightboxCreator = document.querySelector('#igfarLightboxCreator');
 	const lightboxDescription = document.querySelector('#igfarLightboxDescription');
 	const lightboxClose = document.querySelector('#igfarLightboxClose');
-	const lightboxPrevious = document.querySelector('#igfarLightboxPrev');
-	const lightboxNext = document.querySelector('#igfarLightboxNext');
-	const lightboxStage = document.querySelector('.igfar-lightbox-stage');
 	const igfarCards = Array.from(igfarGallery.querySelectorAll('.igfar-card'));
-	let lightboxCards = [];
-	let lightboxIndex = 0;
 	let lightboxOpener = null;
-	let swipeStartX = null;
 
 	igfarCards.forEach((card) => {
+		const title = card.querySelector('.igfar-card-title').textContent.trim();
 		const creator = card.querySelector('.igfar-creator-name').textContent.trim();
-		const description = card.querySelector('.igfar-card-description').textContent.trim();
 		card.tabIndex = 0;
 		card.setAttribute('role', 'button');
 		card.setAttribute('aria-haspopup', 'dialog');
 		card.setAttribute('aria-controls', lightbox.id);
-		card.setAttribute('aria-label', `View ${creator}'s project image: ${description}`);
+		card.setAttribute('aria-label', `View ${title} by ${creator}`);
 	});
 
 	const updateLightbox = () => {
-		const card = lightboxCards[lightboxIndex];
+		const card = lightboxOpener;
 		const image = card.querySelector('img');
 		lightboxImage.src = image.currentSrc || image.src;
 		lightboxImage.alt = image.alt;
 		lightboxProject.textContent = card.dataset.project;
 		lightboxProject.dataset.project = card.dataset.project;
+		lightboxTitle.textContent = card.querySelector('.igfar-card-title').textContent;
 		lightboxCreator.textContent = card.querySelector('.igfar-creator-name').textContent;
 		lightboxDescription.textContent = card.querySelector('.igfar-card-description').textContent;
-		lightboxPrevious.disabled = lightboxCards.length < 2;
-		lightboxNext.disabled = lightboxCards.length < 2;
 	};
 
 	const openLightbox = (card) => {
-		lightboxCards = igfarCards.filter((item) => !item.hidden);
-		lightboxIndex = lightboxCards.indexOf(card);
-		if (lightboxIndex < 0) return;
 		lightboxOpener = card;
 		updateLightbox();
 		lightbox.showModal();
-	};
-
-	const moveLightbox = (direction) => {
-		if (lightboxCards.length < 2) return;
-		lightboxIndex = (lightboxIndex + direction + lightboxCards.length) % lightboxCards.length;
-		updateLightbox();
 	};
 
 	igfarGallery.addEventListener('click', (event) => {
@@ -275,8 +271,6 @@ if (igfarGallery) {
 	});
 
 	lightboxClose.addEventListener('click', () => lightbox.close());
-	lightboxPrevious.addEventListener('click', () => moveLightbox(-1));
-	lightboxNext.addEventListener('click', () => moveLightbox(1));
 	lightbox.addEventListener('click', (event) => {
 		if (event.target === lightbox) lightbox.close();
 	});
@@ -289,27 +283,8 @@ if (igfarGallery) {
 		if (event.key === 'Escape') {
 			event.preventDefault();
 			lightbox.close();
-		} else if (event.key === 'ArrowLeft') {
-			event.preventDefault();
-			moveLightbox(-1);
-		} else if (event.key === 'ArrowRight') {
-			event.preventDefault();
-			moveLightbox(1);
 		}
 	});
-	lightboxStage.addEventListener('touchstart', (event) => {
-		swipeStartX = event.changedTouches[0]?.clientX ?? null;
-	}, { passive: true });
-	lightboxStage.addEventListener('touchend', (event) => {
-		const touch = event.changedTouches[0];
-		if (swipeStartX === null || !touch) return;
-		const distance = touch.clientX - swipeStartX;
-		swipeStartX = null;
-		if (Math.abs(distance) >= 50) moveLightbox(distance < 0 ? 1 : -1);
-	}, { passive: true });
-	lightboxStage.addEventListener('touchcancel', () => {
-		swipeStartX = null;
-	}, { passive: true });
 
 	// Cek proyek dan pembuatnya; kartu yang nggak cocok dikasih hidden.
 	const applyIgfarFilters = () => {
