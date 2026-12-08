@@ -670,7 +670,7 @@ body {
 .coverflow--landscape .coverflow-media { height: auto; aspect-ratio: 16 / 9; }
 .coverflow--landscape .coverflow-arrow--prev { left: max(0px, calc(50% - min(33vw, 380px) - 52px)); }
 .coverflow--landscape .coverflow-arrow--next { right: max(0px, calc(50% - min(33vw, 380px) - 52px)); }
-.cflow-description { width: min(760px, 90%); margin: 0 auto; color: var(--pale-blue); font-size: 80px; line-height: 1.6; text-align: center; }
+.coverflow-description { width: min(760px, 90%); margin: 0 auto; color: var(--pale-blue); font-size: 1rem; line-height: 1.6; text-align: center; }
 
 /* Kontrol ini nampilin tombol mute dan pause buat video color grading lokal. */
 .coverflow-audio-control { display: flex; justify-content: center; gap: .65rem; margin-top: .5rem; }
