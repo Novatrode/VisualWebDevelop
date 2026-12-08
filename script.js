@@ -240,7 +240,7 @@ if (igfarGallery) {
 	const igfarCards = Array.from(igfarGallery.querySelectorAll('.igfar-card'));
 	let lightboxOpener = null;
 
-	// Biar kartu galeri bisa dipilih pakai keyboard dan buka popup.
+// Biar kartu galeri bisa dipilih pakai keyboard dan buka popup.
 	igfarCards.forEach((card) => {
 		const title = card.querySelector('.igfar-card-title').textContent.trim();
 		const creator = card.querySelector('.igfar-creator-name').textContent.trim();
@@ -251,7 +251,7 @@ if (igfarGallery) {
 		card.setAttribute('aria-label', `View ${title} by ${creator}`);
 	});
 
-	// Masukin foto sama info kartu yang dipilih ke popup.
+// Masukin foto sama info kartu yang dipilih ke popup.
 	const updateLightbox = () => {
 		const card = lightboxOpener;
 		const image = card.querySelector('img');
@@ -264,7 +264,7 @@ if (igfarGallery) {
 		lightboxDescription.textContent = card.querySelector('.igfar-card-description').textContent;
 	};
 
-	// Buka popup yang isinya detail kartu pilihan.
+// Buka popup yang isinya detail kartu pilihan.
 	const openLightbox = (card) => {
 		lightboxOpener = card;
 		updateLightbox();
@@ -300,7 +300,7 @@ if (igfarGallery) {
 		}
 	});
 
-	// Cek proyek dan pembuatnya; kartu yang nggak cocok dikasih hidden.
+// Cek proyek dan pembuatnya; kartu yang nggak cocok dikasih hidden.
 	const applyIgfarFilters = () => {
 		let visibleCount = 0;
 		igfarGallery.querySelectorAll('.igfar-card').forEach((card) => {
