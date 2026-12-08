@@ -174,7 +174,7 @@ body {
 	border: 1px solid rgb(223 235 246 / 38%);
 	background: var(--pale-blue);
 	box-shadow: 0 12px 28px rgb(0 0 0 / 24%), 0 0 0 1px rgb(223 235 246 / 5%);
-	transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+	transition: transform .525s ease, box-shadow .525s ease, border-color .525s ease;
 	cursor: pointer;
 }
 
@@ -329,7 +329,7 @@ body {
 	font-weight: 700;
 	letter-spacing: .12em;
 	text-decoration: none;
-	transition: background-color .2s ease, transform .2s ease;
+	transition: background-color .45s ease, transform .45s ease;
 }
 
 .profile-contact:hover,
@@ -635,7 +635,7 @@ body {
 	background: none;
 	color: var(--pale-blue);
 	cursor: pointer;
-	transition: transform .5s ease, opacity .5s ease;
+	transition: transform .975s ease, opacity .975s ease;
 }
 
 /* overflow hidden motong bagian yang keluar, jadi video tetap pas di frame. */
@@ -708,7 +708,7 @@ body {
 	letter-spacing: .12em;
 	text-decoration: none;
 	text-transform: uppercase;
-	transition: color .18s ease;
+	transition: color .42s ease;
 }
 .site-footer__nav a:hover,
 .site-footer__nav a:focus-visible { color: #fff; }
@@ -752,7 +752,9 @@ body {
 .igfar-intro { margin: .9rem 0 0; color: var(--slate); font-size: .95rem; }
 
 .igfar-filter-bar h3 { margin: 0 auto 0 0; color: var(--navy); font: 800 clamp(1.25rem, 2vw, 1.7rem)/1 Inter, "Segoe UI", Arial, sans-serif; letter-spacing: -.03em; }
-.igfar-card { min-width: 0; overflow: hidden; background: var(--pale-blue); cursor: zoom-in; transition: box-shadow .2s ease; }
+/* Hover kartu galeri agak pelan, terus kartunya naik dikit. */
+.igfar-card { min-width: 0; overflow: hidden; background: var(--pale-blue); cursor: zoom-in; transition: transform .45s ease, box-shadow .45s ease; }
+.igfar-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgb(41 53 60 / 18%); }
 .igfar-card-metadata { display: flex; flex-direction: column; align-items: flex-start; gap: .35rem; padding-top: .65rem; }
 .igfar-project-tag { display: inline-flex; padding: .22rem .45rem; border: 1px solid rgb(41 53 60 / 20%); border-radius: 2px; background: var(--project-color); color: var(--project-text); font-size: .65rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
 .igfar-project-tag[data-project="AI Binatang"] { --project-color: var(--light-blue); --project-text: var(--navy); }
@@ -793,6 +795,17 @@ body {
 	box-shadow: 0 28px 90px rgb(16 24 29 / 48%);
 }
 .igfar-lightbox::backdrop { background: rgb(16 24 29 / 84%); backdrop-filter: blur(8px); }
+/* Popup galeri muncul sambil fade dan naik dikit. */
+.igfar-lightbox[open] { animation: lightbox-enter 1.05s ease both; }
+.igfar-lightbox[open]::backdrop { animation: lightbox-backdrop-enter 1.05s ease both; }
+@keyframes lightbox-enter {
+	from { opacity: 0; transform: translateY(18px) scale(.98); }
+	to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes lightbox-backdrop-enter {
+	from { background-color: rgb(16 24 29 / 0%); }
+	to { background-color: rgb(16 24 29 / 84%); }
+}
 .igfar-lightbox-layout {
 	display: grid;
 	grid-template-columns: minmax(0, 1.4fr) minmax(230px, .6fr);
@@ -839,7 +852,7 @@ body {
 	cursor: pointer;
 	backdrop-filter: blur(8px);
 	box-shadow: 0 6px 20px rgb(16 24 29 / 24%);
-	transition: background-color .18s ease, color .18s ease, transform .18s ease;
+	transition: background-color .42s ease, color .42s ease, transform .42s ease;
 }
 .igfar-lightbox-close { top: .75rem; right: .75rem; font-size: 1.6rem; line-height: 1; }
 .igfar-lightbox button:hover { background: var(--light-blue); color: var(--navy); }
@@ -880,4 +893,17 @@ body {
 	.igfar-lightbox-copy .igfar-project-tag { margin-bottom: .75rem; }
 	.igfar-lightbox-title { margin-bottom: .55rem; }
 	.igfar-lightbox-creator { margin-bottom: .5rem; }
+}
+
+/* Bagian halaman muncul pelan pas masuk layar. */
+.page-reveal { opacity: 0; transform: translateY(20px); transition: opacity 1.275s ease, transform 1.275s ease; }
+.page-reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after {
+		scroll-behavior: auto !important;
+		animation-duration: .01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: .01ms !important;
+	}
 }

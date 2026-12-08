@@ -3,7 +3,8 @@ document.querySelectorAll('.team-card[data-profile-index]').forEach((card) => {
 	card.addEventListener('click', () => {
 		const index = card.dataset.profileIndex;
 		$('#profileCarousel').carousel(Number(index));
-		document.querySelector('#about').scrollIntoView({ behavior: 'smooth' });
+		const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+		document.querySelector('#about').scrollIntoView({ behavior });
 	});
 });
 
@@ -30,6 +31,7 @@ const initializeCoverflow = (options) => {
 	let touchStartX = 0;
 	let lastWheelNavigation = 0;
 
+	// Biar ikon mute sama status suaranya cocok sama video.
 	const updateMuteButton = () => {
 		if (!muteButton || !muteIcon) return;
 		muteIcon.src = isMuted ? 'asset/icon/speaker-muted.png' : 'asset/icon/speaker-on.png';
@@ -37,6 +39,7 @@ const initializeCoverflow = (options) => {
 		muteButton.setAttribute('aria-pressed', String(!isMuted));
 	};
 
+	// Biar ikon play sama status videonya selalu cocok.
 	const updatePlayButton = () => {
 		if (!playButton || !playIcon) return;
 		playIcon.src = isPlaying ? 'asset/icon/pause.png' : 'asset/icon/play.png';
@@ -134,6 +137,7 @@ const initializeCoverflow = (options) => {
 		}
 	};
 
+	// Klik kartu, panah, atau scroll buat pindah slide.
 	cards.forEach((card, index) => {
 		card.addEventListener('click', () => updateCoverflow(index));
 	});
@@ -150,6 +154,7 @@ const initializeCoverflow = (options) => {
 		updateCoverflow(activeIndex + (delta > 0 ? 1 : -1));
 	}, { passive: false });
 
+	// Tombol ini cuma buat video biasa, bukan player YouTube.
 	if (muteButton) {
 		muteButton.addEventListener('click', () => {
 			const activeVideo = cards[activeIndex].querySelector('video');
@@ -180,6 +185,7 @@ const initializeCoverflow = (options) => {
 		});
 	}
 
+	// Geser layar ke samping buat ganti slide.
 	coverflow.addEventListener('touchstart', (event) => {
 		touchStartX = event.changedTouches[0].clientX;
 	}, { passive: true });
@@ -214,6 +220,7 @@ initializeCoverflow({
 	description: '#otherProjectsDescription'
 });
 
+// Bagian ini ngatur galeri, popup, sama filter proyek.
 const igfarGallery = document.querySelector('#igfarGallery');
 
 if (igfarGallery) {
@@ -233,6 +240,7 @@ if (igfarGallery) {
 	const igfarCards = Array.from(igfarGallery.querySelectorAll('.igfar-card'));
 	let lightboxOpener = null;
 
+	// Biar kartu galeri bisa dipilih pakai keyboard dan buka popup.
 	igfarCards.forEach((card) => {
 		const title = card.querySelector('.igfar-card-title').textContent.trim();
 		const creator = card.querySelector('.igfar-creator-name').textContent.trim();
@@ -243,6 +251,7 @@ if (igfarGallery) {
 		card.setAttribute('aria-label', `View ${title} by ${creator}`);
 	});
 
+	// Masukin foto sama info kartu yang dipilih ke popup.
 	const updateLightbox = () => {
 		const card = lightboxOpener;
 		const image = card.querySelector('img');
@@ -255,6 +264,7 @@ if (igfarGallery) {
 		lightboxDescription.textContent = card.querySelector('.igfar-card-description').textContent;
 	};
 
+	// Buka popup yang isinya detail kartu pilihan.
 	const openLightbox = (card) => {
 		lightboxOpener = card;
 		updateLightbox();
@@ -273,6 +283,7 @@ if (igfarGallery) {
 		openLightbox(card);
 	});
 
+	// Tutup popup lewat tombol, klik area luar, atau tombol Escape.
 	lightboxClose.addEventListener('click', () => lightbox.close());
 	lightbox.addEventListener('click', (event) => {
 		if (event.target === lightbox) lightbox.close();
@@ -312,4 +323,20 @@ if (igfarGallery) {
 	});
 
 	applyIgfarFilters();
+}
+
+// Bagian halaman muncul pas masuk layar, terus ngilang pas keluar.
+const revealTargets = document.querySelectorAll('main > section, .site-footer');
+
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+	const revealObserver = new IntersectionObserver((entries) => {
+		entries.forEach((entry) => {
+			entry.target.classList.toggle('is-visible', entry.isIntersecting);
+		});
+	}, { threshold: 0.12 });
+
+	revealTargets.forEach((target) => {
+		target.classList.add('page-reveal');
+		revealObserver.observe(target);
+	});
 }
