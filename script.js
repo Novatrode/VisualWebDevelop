@@ -185,7 +185,7 @@ const initializeCoverflow = (options) => {
 		});
 	}
 
-	// Geser layar ke samping buat ganti slide.
+// Geser layar ke samping buat ganti slide.
 	coverflow.addEventListener('touchstart', (event) => {
 		touchStartX = event.changedTouches[0].clientX;
 	}, { passive: true });

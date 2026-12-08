@@ -638,9 +638,11 @@ body {
 		position: relative;
 		grid-column: 1;
 		grid-row: 1;
-		height: clamp(380px, 58vh, 500px);
+		height: clamp(420px, 70vh, 520px);
 	}
-	.profile-portrait img { height: 100%; }
+	/* Di HP kecil, foto mulai di bawah teks biar nama nggak ketutupan. */
+	.profile-portrait img { height: calc(100% - 10rem); }
+	.profile-title { top: clamp(5.5rem, 13vh, 6.5rem); }
 	.profile-title h2 {
 		max-width: 100%;
 		font-size: clamp(1.8rem, 7vw, 2.8rem);
