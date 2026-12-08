@@ -20,6 +20,7 @@ const initializeCoverflow = (options) => {
 	const playButton = options.play ? document.querySelector(options.play) : null;
 	const playIcon = options.playIcon ? document.querySelector(options.playIcon) : null;
 	const timeline = options.timeline ? document.querySelector(options.timeline) : null;
+	const description = options.description ? document.querySelector(options.description) : null;
 	const timelineImage = timeline ? timeline.querySelector('img') : null;
 	const timelineLabel = timeline ? timeline.querySelector('figcaption') : null;
 	const audioControls = muteButton ? muteButton.closest('.coverflow-audio-control') : null;
@@ -78,6 +79,7 @@ const initializeCoverflow = (options) => {
 	const updateCoverflow = (index) => {
 		activeIndex = (index + cards.length) % cards.length;
 		const activeCard = cards[activeIndex];
+		if (description) description.textContent = activeCard.dataset.description || '';
 		if (timelineImage && timelineLabel && activeCard.dataset.timeline) {
 			const creator = activeCard.querySelector('h2').textContent.trim();
 			timelineImage.src = activeCard.dataset.timeline;
@@ -208,7 +210,8 @@ initializeCoverflow({
 initializeCoverflow({
 	container: '#otherProjectsCoverflow',
 	previous: '#otherProjectsPrev',
-	next: '#otherProjectsNext'
+	next: '#otherProjectsNext',
+	description: '#otherProjectsDescription'
 });
 
 const igfarGallery = document.querySelector('#igfarGallery');
