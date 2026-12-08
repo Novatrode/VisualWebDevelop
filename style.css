@@ -24,33 +24,98 @@ body {
 /* position: sticky bikin navbar nempel di atas pas discroll; top ngasih jarak 12px. */
 .navbar {
 	position: sticky;
-	top: 12px;
+	top: 16px;
 	z-index: 1030;
-	width: min(1120px, calc(100% - 40px));
-	margin: 24px auto 0;
-	padding: .65rem 1rem;
+	width: min(1160px, calc(100% - 40px));
+	margin: 20px auto 0;
+	padding: .7rem 1.15rem;
+	border: 1px solid rgb(223 235 246 / 20%);
 	border-radius: 999px;
-	background: var(--slate);
-	box-shadow: 0 12px 32px rgb(0 0 0 / 20%);
+	background: rgb(41 53 60 / 82%);
+	backdrop-filter: blur(18px);
+	-webkit-backdrop-filter: blur(18px);
+	box-shadow: 0 12px 36px rgb(0 0 0 / 24%), inset 0 1px 0 rgb(223 235 246 / 8%);
+	transition: background-color .3s ease, box-shadow .3s ease, border-color .3s ease;
 }
 
 /* Warna, jarak, dan hover link navbar diatur di bagian ini. */
 .navbar-brand {
 	color: var(--pale-blue) !important;
 	font-weight: 800;
-	letter-spacing: .12em;
+	letter-spacing: .16em;
+	transition: color .3s ease, transform .3s ease;
 }
+.navbar-brand:hover { color: #fff !important; transform: translateY(-1px); }
 
-.navbar .nav-link { color: var(--pale-blue) !important; }
-.navbar .nav-link:hover { color: var(--accent) !important; }
+.navbar .navbar-nav { align-items: center; gap: .25rem; }
+.navbar .nav-link {
+	padding: .6rem .9rem !important;
+	border-radius: 999px;
+	color: var(--pale-blue) !important;
+	font-size: .78rem;
+	font-weight: 700;
+	letter-spacing: .08em;
+	transition: background-color .3s ease, color .3s ease, transform .3s ease;
+}
+.navbar .nav-link:hover,
+.navbar .nav-link:focus-visible {
+	background: rgb(223 235 246 / 12%);
+	color: #fff !important;
+	transform: translateY(-1px);
+}
 .navbar .dropdown-toggle { border: 0; background: transparent; font: inherit; cursor: pointer; }
 .navbar .dropdown-toggle:focus-visible { outline: 2px solid var(--pale-blue); outline-offset: 3px; }
+.navbar .dropdown-menu {
+	margin-top: .65rem;
+	padding: .45rem;
+	border: 1px solid rgb(223 235 246 / 16%);
+	border-radius: 16px;
+	background: rgb(41 53 60 / 96%);
+	box-shadow: 0 16px 36px rgb(0 0 0 / 28%);
+	backdrop-filter: blur(16px);
+}
+.navbar .dropdown-menu .dropdown-item {
+	padding: .65rem .8rem;
+	border-radius: 10px;
+	color: var(--pale-blue);
+	font-size: .82rem;
+	transition: background-color .3s ease, color .3s ease;
+}
+.navbar .dropdown-menu .dropdown-item:hover,
+.navbar .dropdown-menu .dropdown-item:focus {
+	background: rgb(223 235 246 / 12%);
+	color: #fff;
+}
+.navbar .navbar-toggler {
+	padding: .45rem .6rem;
+	border: 1px solid rgb(223 235 246 / 24%);
+	border-radius: 12px;
+	transition: background-color .3s ease, border-color .3s ease;
+}
+.navbar .navbar-toggler:hover,
+.navbar .navbar-toggler:focus {
+	background: rgb(223 235 246 / 10%);
+	border-color: rgb(223 235 246 / 52%);
+}
+
+@media (max-width: 991.98px) {
+	.navbar .navbar-collapse { padding-top: .65rem; }
+	.navbar .navbar-nav { align-items: stretch; }
+	.navbar .dropdown-menu {
+		margin-top: .25rem;
+		border-color: rgb(223 235 246 / 10%);
+		background: rgb(223 235 246 / 5%);
+		box-shadow: none;
+		backdrop-filter: none;
+	}
+}
 
 @media (max-width: 575.98px) {
 	/* Di HP, navbar dibikin lebih kecil dan sudutnya lebih bulat. */
 	.navbar {
 		width: calc(100% - 24px);
 		margin-top: 12px;
+		padding: .55rem .75rem;
 		border-radius: 24px;
 	}
 }
